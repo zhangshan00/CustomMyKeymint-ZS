@@ -1,0 +1,7 @@
+id=oh_my_keymint
+name=CustomMyKeymint-ZS
+version=${versionName}
+versionCode=${versionCode}
+author=James Clef,ITxiao6666,张三
+description=Custom keystore implementation for Android Keystore Spoofer
+updateJson=https://raw.githubusercontent.com/zhangshan00/CustomMyKeymint-ZS/changelog/update.json
