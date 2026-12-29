@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Build script for CustomMyKeymint Android targets.
 """
@@ -385,11 +385,11 @@ def delete_old_zips(release: bool, selected_abis: list[str], version: str) -> No
         # Remove packages produced by the previous naming scheme as well as
         # packages for this version produced by an earlier build.  The latter
         # is useful when the working tree hash changes between builds.
-        old_pattern = TARGET_ROOT / f"CustomMyKeymint-{build_type}-{abi}-*.zip"
+        old_pattern = TARGET_ROOT / f"CustomMyKeymint-ZS-{build_type}-{abi}-*.zip"
         old_zips.update(glob.glob(os.fspath(old_pattern)))
 
         if abi == "arm64-v8a":
-            new_pattern = TARGET_ROOT / f"CustomMyKeymint-{version}-*-{build_type}.zip"
+            new_pattern = TARGET_ROOT / f"CustomMyKeymint-ZS-{version}-*-{build_type}.zip"
             new_candidates = glob.glob(os.fspath(new_pattern))
             # The arm64 package intentionally omits its ABI in the filename;
             # retain a separately built x86_64 package with the same version.
@@ -399,7 +399,7 @@ def delete_old_zips(release: bool, selected_abis: list[str], version: str) -> No
                 if not path.endswith(f"-x86_64-{build_type}.zip")
             )
         else:
-            new_pattern = TARGET_ROOT / f"CustomMyKeymint-{version}-*-{abi}-{build_type}.zip"
+            new_pattern = TARGET_ROOT / f"CustomMyKeymint-ZS-{version}-*-{abi}-{build_type}.zip"
             old_zips.update(glob.glob(os.fspath(new_pattern)))
     if not old_zips:
         print(f"No old zip files found for build type {build_type} and ABIs {selected_abis}")
@@ -426,7 +426,7 @@ def create_zip_package(
     # explicit x86_64 build gets an ABI discriminator so separate ABI builds
     # cannot overwrite one another.
     abi_suffix = f"-{abi}" if abi != "arm64-v8a" else ""
-    zip_name = f"CustomMyKeymint-{version}-{git_count}-{git_hash}{abi_suffix}-{build_type}.zip"
+    zip_name = f"CustomMyKeymint-ZS-{version}-{git_count}-{git_hash}{abi_suffix}-{build_type}.zip"
     zip_path = TARGET_ROOT / zip_name
     print(f"Creating zip package: {zip_path}")
 
